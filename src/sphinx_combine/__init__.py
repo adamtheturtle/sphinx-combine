@@ -97,7 +97,12 @@ class CombinedCodeBlock(CodeBlock):
         self.options.pop("dedent", None)
 
         self.content = new_content
-        return super().run()
+        result = super().run()
+        language = self.arguments[0] if bool(self.arguments) else None
+        for node in result:
+            for literal in node.findall(condition=nodes.literal_block):
+                literal["sphinx_combine_language"] = language
+        return result
 
 
 def setup(app: Sphinx) -> ExtensionMetadata:
