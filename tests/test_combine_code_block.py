@@ -7,6 +7,7 @@ from pathlib import Path
 from textwrap import dedent
 
 import pytest
+from docutils.nodes import literal_block
 from sphinx.errors import SphinxWarning
 from sphinx.testing.util import SphinxTestApp
 from sphinx.util.console import nocolor
@@ -60,6 +61,13 @@ def test_combine_code_blocks(
     )
     app.build()
     assert app.statuscode == 0
+    (combined_block,) = app.env.get_doctree(docname="index").findall(
+        condition=literal_block,
+    )
+    expected_language = (
+        language_arguments[0] if bool(language_arguments) else None
+    )
+    assert combined_block["sphinx_combine_language"] == expected_language
     content_html = (app.outdir / "index.html").read_text()
     app.cleanup()
 
@@ -82,6 +90,10 @@ def test_combine_code_blocks(
     )
     app_expected.build()
     assert app_expected.statuscode == 0
+    (ordinary_block,) = app_expected.env.get_doctree(docname="index").findall(
+        condition=literal_block,
+    )
+    assert "sphinx_combine_language" not in ordinary_block
 
     expected_content_html = (app_expected.outdir / "index.html").read_text()
     assert content_html == expected_content_html
@@ -461,6 +473,7 @@ def test_nested_caption_not_leaked_into_code(
         =======================
 
         .. combined-code-block:: python
+           :caption: Combined caption
 
            .. code-block:: python
               :caption: First caption
@@ -480,6 +493,10 @@ def test_nested_caption_not_leaked_into_code(
     )
     app.build()
     assert app.statuscode == 0
+    (combined_block,) = app.env.get_doctree(docname="index").findall(
+        condition=literal_block,
+    )
+    assert combined_block["sphinx_combine_language"] == "python"
     content_html = (app.outdir / "index.html").read_text()
     app.cleanup()
 
@@ -489,9 +506,10 @@ def test_nested_caption_not_leaked_into_code(
         =======================
 
         .. code-block:: python
+           :caption: Combined caption
 
-            x = 1
-            from file
+           x = 1
+           from file
         """,
     )
 

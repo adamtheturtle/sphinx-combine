@@ -60,6 +60,13 @@ Only nested code blocks (and ``literalinclude``) are merged.
 Other nested content is skipped, and Sphinx emits a warning for each skipped node.
 Use ``-W`` to treat those warnings as errors.
 
+Inspecting the doctree
+----------------------
+
+The generated ``docutils.nodes.literal_block`` has a ``sphinx_combine_language`` attribute.
+Sphinx extensions can check for this attribute to identify combined blocks.
+Its value is the directive's language argument, or ``None`` when the argument is omitted.
+
 MyST Markdown
 -------------
 
