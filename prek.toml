@@ -337,6 +337,17 @@ hooks = [
     require_serial = true
   },
   {
+    id = "no-tuple-returns",
+    name = "no-tuple-returns",
+    entry = "uv run --group=dev no-tuple-returns",
+    language = "python",
+    files = { glob = "src/**" },
+    types_or = ["python", "pyi"],
+    additional_dependencies = ["uv==0.11.7"],
+    stages = ["pre-commit"],
+    require_serial = true
+  },
+  {
     id = "vale-sync",
     name = "vale sync",
     entry = "uv run --group=dev vale sync",
@@ -430,18 +441,5 @@ hooks = [
     language = "python",
     types_or = ["rst"],
     additional_dependencies = ["uv==0.11.7"]
-  }
-]
-
-[[repos]]
-repo = "https://github.com/adamtheturtle/no-tuple-returns"
-rev = "2026.12.6"
-hooks = [
-  {
-    id = "no-tuple-returns",
-    files = { glob = "src/**" },
-    types = ["file"],
-    types_or = ["python", "pyi"],
-    stages = ["pre-commit"]
   }
 ]
