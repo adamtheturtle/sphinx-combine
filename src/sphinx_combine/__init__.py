@@ -1,7 +1,4 @@
-"""
-Sphinx extension to combine multiple nested code-blocks into a single
-one.
-"""
+"""Sphinx extension that combines nested code blocks."""
 
 from importlib.metadata import version
 
