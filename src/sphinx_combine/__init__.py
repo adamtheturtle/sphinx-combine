@@ -102,7 +102,7 @@ class CombinedCodeBlock(CodeBlock):
         return result
 
 
-def setup(app: Sphinx) -> ExtensionMetadata:
+def setup(app: Sphinx, /) -> ExtensionMetadata:
     """Register the 'combined-code-block' directive with Sphinx."""
     app.add_directive(name="combined-code-block", cls=CombinedCodeBlock)
     return {
