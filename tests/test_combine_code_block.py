@@ -839,7 +839,7 @@ def test_setup(
         srcdir=source_directory,
         confoverrides={"extensions": ["sphinx_combine"]},
     )
-    setup_result = sphinx_combine.setup(app=app)
+    setup_result = sphinx_combine.setup(app)
     pkg_version = version(distribution_name="sphinx-combine")
     assert setup_result == {
         "parallel_read_safe": True,
