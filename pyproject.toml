@@ -8,7 +8,7 @@ requires = [
 [project]
 name = "sphinx-combine"
 description = "Extension for Sphinx which enables combining code blocks."
-readme = { file = "README.rst", content-type = "text/x-rst" }
+readme = { file = "README.md", content-type = "text/markdown" }
 keywords = [
     "documentation",
     "rst",
