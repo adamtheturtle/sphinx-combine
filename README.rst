@@ -96,4 +96,4 @@ See `CONTRIBUTING.rst <./CONTRIBUTING.rst>`_.
 .. _code-block: http://www.sphinx-doc.org/en/master/usage/restructuredtext/directives.html#directive-code-block
 .. |PyPI| image:: https://badge.fury.io/py/sphinx-combine.svg
    :target: https://badge.fury.io/py/sphinx-combine
-.. |minimum-python-version| replace:: 3.11
+.. |minimum-python-version| replace:: 3.13
