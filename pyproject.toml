@@ -37,7 +37,6 @@ dynamic = [
 dependencies = [
     "docutils>=0.19",
     "sphinx>=8.2.3",
-    "typing-extensions>=4.4",
 ]
 urls.Source = "https://github.com/adamtheturtle/sphinx-combine"
 
