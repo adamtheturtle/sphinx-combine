@@ -1,6 +1,7 @@
 """Sphinx extension that combines nested code blocks."""
 
 from importlib.metadata import version
+from typing import override
 
 from docutils import nodes
 from docutils.nodes import Element, Node
@@ -9,7 +10,6 @@ from sphinx.application import Sphinx
 from sphinx.directives.code import CodeBlock
 from sphinx.util import logging
 from sphinx.util.typing import ExtensionMetadata
-from typing_extensions import override
 
 LOGGER: logging.SphinxLoggerAdapter = logging.getLogger(name=__name__)
 
