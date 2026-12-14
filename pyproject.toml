@@ -125,8 +125,6 @@ lint.ignore = [
     # Ignore 'too-many-*' errors as they seem to get in the way more than
     # helping.
     "PLR0913",
-    # Allow 'assert' as we use it for tests.
-    "S101",
 ]
 lint.explicit-preview-rules = true
 lint.per-file-ignores."doccmd_*.py" = [
@@ -134,6 +132,7 @@ lint.per-file-ignores."doccmd_*.py" = [
     # formatting but docstrings in docs may not match this style.
     "D200",
 ]
+lint.per-file-ignores."tests/*.py" = [ "S101" ]
 # Do not automatically remove commented out code.
 # We comment out code during development, and with VSCode auto-save, this code
 # is sometimes annoyingly removed.
