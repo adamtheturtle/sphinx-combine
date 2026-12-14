@@ -4,7 +4,7 @@ from importlib.metadata import version
 from typing import override
 
 from docutils import nodes
-from docutils.nodes import Element, Node
+from docutils.nodes import Node
 from docutils.statemachine import StringList
 from sphinx.application import Sphinx
 from sphinx.directives.code import CodeBlock
@@ -14,7 +14,7 @@ from sphinx.util.typing import ExtensionMetadata
 LOGGER: logging.SphinxLoggerAdapter = logging.getLogger(name=__name__)
 
 
-def _literal_blocks_from(*, node: Element) -> list[nodes.literal_block]:
+def _literal_blocks_from(*, node: Node) -> list[nodes.literal_block]:
     """
     Return literal_block nodes to merge from a top-level nested-parse
     child.
@@ -23,11 +23,10 @@ def _literal_blocks_from(*, node: Element) -> list[nodes.literal_block]:
     that contain a caption plus the real ``literal_block``. Only the
     inner literal content should be merged.
     """
-    caption: object = node.get(key="literal_block")
     match node:
         case nodes.literal_block():
             return [node]
-        case nodes.container() if bool(caption):
+        case nodes.container() if bool(node.get(key="literal_block")):
             return list(node.findall(condition=nodes.literal_block))
         case _:
             return []
@@ -69,8 +68,6 @@ class CombinedCodeBlock(CodeBlock):
                 new_content.extend(other=StringList(initlist=[""]))
                 continue
 
-            # Nested parse yields element nodes as top-level children.
-            assert isinstance(child, Element)
             literals = _literal_blocks_from(node=child)
             if len(literals) == 0:
                 LOGGER.warning(
