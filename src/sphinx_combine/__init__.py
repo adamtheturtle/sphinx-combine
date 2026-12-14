@@ -26,8 +26,13 @@ def _literal_blocks_from(*, node: Node) -> list[nodes.literal_block]:
     match node:
         case nodes.literal_block():
             return [node]
-        case nodes.container() if bool(node.get(key="literal_block")):
-            return list(node.findall(condition=nodes.literal_block))
+        case nodes.container():
+            caption: object = node.get(key="literal_block")
+            return (
+                list(node.findall(condition=nodes.literal_block))
+                if bool(caption)
+                else []
+            )
         case _:
             return []
 
